@@ -9,7 +9,10 @@ def get_player_guess(limit):
     while True:
         try:
             guess = int(input(f"Guess a number between 0 and {limit - 1}: "))
-            return guess
+            
+            if 0<=guess<limit:
+                return guess
+            print(f"Please enter a valid number between 0 and {limit - 1}.")
         except ValueError:
             print("Invalid input. Please enter a number.")
 
